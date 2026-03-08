@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Dimitri Voggas
+     Description: Final Examen - Section 2 Page 1
+     Date: 2024-8-7   -->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>1st page</title>
+    <link rel="stylesheet" type="text/css" href="CSS/styles1.css" />
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="./JS/jquery-.min.js"></script>
+    <script type="text/javascript" src="./JS/script1.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#next").hide();
+ 
+            function validateName(name) {
+                var nameRegex = /^[a-zA-Z]{2,24}$/;
+                return nameRegex.test(name);
+            }
+ 
+            function validatePassword(password) {
+                var passwordRegex = /^[a-zA-Z0-9]{4,6}$/;
+                return passwordRegex.test(password);
+            }
+ 
+            function setCookie(name, value, minutes) {
+                var expires = "";
+                if (minutes) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (minutes * 60 * 1000));
+                    expires = "; expires=" + date.toUTCString();
+                }
+                document.cookie = name + "=" + (value || "") + expires + "; path=/";
+            }
+ 
+            function createCookies() {
+                var name = $("input[name='studentName']").val();
+                var password = $("input[name='password']").val();
+                var isValid = true;
+ 
+                if (!validateName(name)) {
+                    isValid = false;
+                    alert("Student Name should contain only letters and be between 2 and 24 characters long.");
+                }
+ 
+                if (!validatePassword(password)) {
+                    isValid = false;
+                    alert("Password should contain letters and numbers and be between 4 and 6 characters long.");
+                }
+ 
+                if (isValid) {
+                    setCookie("studentName", name, 8);
+                    setCookie("password", password, 2);
+                    $("#next").show();
+                }
+            }
+ 
+            $("button").click(function() {
+                createCookies();
+            });
+        });
+    </script>
+</head>
+<body onload="f0()">
+    <div id="champs">
+        <form action="test.asp" method="post">
+            <table border="1">
+                <tr>
+                    <td>Student Name:</td>
+                    <td><input type="text" name="studentName" /></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="password" name="password" /></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <button type="button">create Cookies</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+        <table width="700" border="1">
+            <tr>
+                <th>College Name</th>
+                <th>Course Code</th>
+                <th>Group No.</th>
+                <th>Course Name</th>
+                <th>Session</th>
+            </tr>
+            <tr>
+                <td><a href="https://lasallecollege.lcieducation.com/en?campaigntype=ispaidmedia&utm_source=google&utm_medium=search&utm_term=lasalle%20college&utm_campaign=21453582881&gad_source=1&gclid=Cj0KCQjwtsy1BhD7ARIsAHOi4xYCimKb7x3CPAFSOrqKe0-YqlO-2BHAvZgjKqgsR3ZC1O1eJH8GOfsaAifmEALw_wcB" target="_blank">LaSalle</a></td>
+                <td>420-DW2-AS</td>
+                <td>7436</td>
+                <td>WEB CLIENT DEVELOPMENT</td>
+                <td>Summer 2024</td>
+            </tr>
+        </table>
+        <div>
+            <img src="../final/images/image2.jpg" alt="Web Dev" />
+        </div>
+        <div>
+            <a id="next" href="second template.html">
+                <img src="../images/imgweb.jpg" alt="Next" style="float: right;" />
+            </a>
+        </div>
+        <a id="valid" href="https://validator.w3.org/" target="_blank">
+            <img src="./images/valid-xhtml10.jpg" alt="Web validator" />
+        </a>
+        <div>
+            <a href="https://www.simplilearn.com/how-to-become-copywriter-article" target="_blank">Copyright 2024</a>
+        </div>
+    </div>
+</body>
+</html>

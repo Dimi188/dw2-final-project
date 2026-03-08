@@ -1,0 +1,12 @@
+table {
+    width: 680px;
+}
+table, th, td {
+    border: 1px solid black;
+    text-align: center;
+}
+th{color:blue;}
+.blue {color:blue;}
+.green {color:green;}
+.red {color:red;}
+#message{color:blue;}

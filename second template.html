@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- First Name Last Name
+     Description: Final Examen - Section 2 Page 2
+     Date:  2024-8-7  -->
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>2nd Page</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        th.red {
+            color: red;
+        }
+        .blue {
+            color: blue;
+        }
+        .green {
+            color: green;
+        }
+        .readonly {
+            background-color: #e9ecef;
+        }
+    </style>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        function getCurrentTime() {
+            var now = new Date();
+            return now.toLocaleString();
+        }
+
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        }
+
+        function getCookie(name) {
+            var nameEQ = name + "=";
+            var ca = document.cookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function eraseCookie(name) {
+            document.cookie = name + '=; Max-Age=-99999999;';
+        }
+
+        function displayGreeting() {
+            var name = prompt("Enter your name:");
+            var password = prompt("Enter your password:");
+            setCookie("userName", name, 1); // Set cookie with name for 1 day
+            var currentTime = getCurrentTime();
+            var greetingMessage = "Hello " + name + " - " + password + ", Current time: " + currentTime;
+            document.getElementById("greeting").innerText = greetingMessage;
+            alert(greetingMessage);
+        }
+
+        function checkCookie() {
+            var name = getCookie("userName");
+            if (name) {
+                $('#message').text("Cookie found: userName=" + name);
+            } else {
+                $('#message').text("No cookies found.");
+            }
+        }
+
+        function calculerTotal() {
+            var midterm = parseInt(document.getElementById('midterm').value) || 0;
+            var project = parseInt(document.getElementById('project').value) || 0;
+            var finalExam = parseInt(document.getElementById('final').value) || 0;
+            var total = midterm + project + finalExam;
+            var average = total / 3;
+
+            document.getElementById('total').innerText = average.toFixed(2); // Show average instead of total
+            document.getElementById('total').style.color = 'red';
+
+            if (average >= 60) {
+                alert("Congratulations! Your average grade is: " + average.toFixed(2) + ". You pass!");
+            } else {
+                alert("Your average grade is: " + average.toFixed(2) + ". You fail.");
+            }
+        }
+
+        function fbtn2() {
+            $('#notesTable').toggle();
+        }
+
+        function fbtn3() {
+            $('th').toggleClass('red');
+        }
+
+        function fbtn4() {
+            var name = prompt("Enter your name:").toUpperCase();
+            var value = 0;
+            var conversionTable = {
+                'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 'H': 8, 'I': 9, 'J': 10,
+                'K': 11, 'L': 12, 'M': 13, 'N': 14, 'O': 15, 'P': 16, 'Q': 17, 'R': 18, 'S': 19,
+                'T': 20, 'U': 21, 'V': 22, 'W': 23, 'X': 24, 'Y': 25, 'Z': 26
+            };
+            for (var i = 0; i < name.length; i++) {
+                if (conversionTable[name[i]]) {
+                    value += conversionTable[name[i]];
+                }
+            }
+            alert("The value of your name is: " + value);
+        }
+
+        function fbtn5() {
+            eraseCookie("userName"); // Delete the cookie
+            window.location.href = 'page1.html';
+        }
+    </script>
+</head>
+<body onload="checkCookie(); displayGreeting();">
+    <p id="message"></p>
+    <p id="greeting"></p>
+
+    <table id="notesTable">
+        <tr>
+            <th class="blue">Student Name</th>
+            <th class="blue">Student ID</th>
+            <th class="blue">Exams – Date</th>
+            <th class="blue">Grade</th>
+        </tr>
+        <tr>
+            <td class=>Enter your First Name</td>
+            <td rowspan="2" id="studentID" class="blue">1234567</td>
+            <td class=>Midterm (30%) – 2024-06-18</td>
+            <td class="grade green"><input type="number" id="midterm" value="75" min="0" max="100" class="green readonly" readonly></td>
+        </tr>
+        <tr>
+            <td class=>Enter your Last Name</td>
+            <td class=>Project (30%) – 2024-08-02</td>
+            <td class="grade green"><input type="number" id="project" value="83" min="0" max="100" class="green readonly" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2"></td>
+            <td class=>Final (40%) – 2024-08-07</td>
+            <td class="grade green"><input type="number" id="final" value="90" min="0" max="100" class="green readonly" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="3">Average</td> <!-- Changed label from Total to Average -->
+            <td id="total" class="red">0</td>
+        </tr>
+    </table>
+    <button onclick="calculerTotal()">Calculate the average</button>
+    <button onclick="fbtn2()">Hide or show the table content</button>
+    <br />
+    <button onclick="fbtn3()">Change the color of table headings in red</button>
+    <button onclick="fbtn4()">Calculate the values of letters for your name</button>
+    <br />
+    <button onclick="fbtn5()">Open Page1 and delete cookies</button>
+</body>
+</html>
