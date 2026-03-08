@@ -1,59 +1,59 @@
-# iOS Application Project
+# DW2 Final Project
 
-## Overview
+## Project Description
 
-This project is an iOS application developed using Swift and SwiftUI. The application demonstrates how a mobile interface can interact with internal application logic to perform tasks and manage data within a structured mobile environment.
-
-The goal of this project is to demonstrate iOS development concepts such as SwiftUI interface design, application structure, and handling user interactions within a mobile application.
+This project is a website developed using **HTML, CSS, and JavaScript**.
+It was created as part of the **DW2 course final project**. The goal of the project was to build a structured website layout, apply styling with CSS, and include interactive elements using JavaScript.
 
 ## Features
 
-* Interactive mobile user interface
-* SwiftUI based application design
-* Structured project architecture
-* Demonstration of mobile application logic
-* User interaction through a clean interface
+* Multi-page website structure
+* Custom styling using CSS
+* JavaScript for interactive functionality
+* Organized project structure with separate folders for CSS, JavaScript, and images
 
 ## Technologies Used
 
-* Swift
-* SwiftUI
-* Xcode
-* iOS SDK
+* HTML5
+* CSS3
+* JavaScript
+* jQuery
 
 ## Project Structure
 
 ```
-ProjectFolder
+dw2-final-project
 │
-├── AppName/
-│   ├── Views/
-│   ├── Models/
-│   ├── ViewModels/
-│   ├── Assets.xcassets
+├── first template.html
+├── second template.html
+├── README.md
 │
-├── AppName.xcodeproj
+├── CSS/
+│   ├── styles1.css
+│   └── styles2.css
+│
+├── JS/
+│   ├── jquery-.min.js
+│   ├── script1.js
+│   └── script2.js
+│
+├── images/
+│   ├── image1.jpg
+│   ├── image2.jpg
+│   ├── valid-css.jpg
+│   └── valid-xhtml10.jpg
+│
+├── Annex DW2.pdf
+└── Final Exam DW2 - Section 2.pdf
 ```
 
-## Installation & Setup
+## How to Run the Project
 
-1. Open **Xcode**
-2. Click **Open a project or file**
-3. Navigate to the project folder
-4. Open the project file:
-
-```
-AppName.xcodeproj
-```
-
-5. Select an iOS Simulator or connected device
-6. Press **Run ▶** to launch the application
+1. Download or clone the repository.
+2. Open the project folder.
+3. Launch `first template.html` in a web browser.
 
 ## Author
 
-**Dimitri Voggas**
-GitHub: https://github.com/Dimi188
-
-## License
-
-This project is for educational purposes.
+Dimitri Voggas
+Computer Programming Student – LaSalle College
